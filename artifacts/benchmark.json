@@ -1,0 +1,2339 @@
+{
+  "summary": {
+    "cases": 30,
+    "wer": 0.108247,
+    "cer": 0.10231,
+    "mean_score": 85.5,
+    "verdicts": {
+      "PASS": 14,
+      "REVIEW": 5,
+      "FAIL": 11
+    },
+    "expected_matches": 30
+  },
+  "by_task": {
+    "Captioning": {
+      "cases": 10,
+      "wer": 0.078125,
+      "cer": 0.094915,
+      "mean_score": 90.6,
+      "verdicts": {
+        "PASS": 5,
+        "REVIEW": 1,
+        "FAIL": 4
+      },
+      "expected_matches": 10
+    },
+    "Transcription": {
+      "cases": 10,
+      "wer": 0.146667,
+      "cer": 0.131148,
+      "mean_score": 82.9,
+      "verdicts": {
+        "PASS": 4,
+        "REVIEW": 3,
+        "FAIL": 3
+      },
+      "expected_matches": 10
+    },
+    "Translation": {
+      "cases": 10,
+      "wer": 0.090909,
+      "cer": 0.068548,
+      "mean_score": 83.2,
+      "verdicts": {
+        "PASS": 5,
+        "REVIEW": 1,
+        "FAIL": 4
+      },
+      "expected_matches": 10
+    }
+  },
+  "by_language": {
+    "Arabic": {
+      "cases": 2,
+      "wer": 0.142857,
+      "cer": 0.054054,
+      "mean_score": 78.3,
+      "verdicts": {
+        "PASS": 1,
+        "REVIEW": 0,
+        "FAIL": 1
+      },
+      "expected_matches": 2
+    },
+    "English": {
+      "cases": 20,
+      "wer": 0.115108,
+      "cer": 0.114977,
+      "mean_score": 86.7,
+      "verdicts": {
+        "PASS": 9,
+        "REVIEW": 4,
+        "FAIL": 7
+      },
+      "expected_matches": 20
+    },
+    "French": {
+      "cases": 2,
+      "wer": 0.083333,
+      "cer": 0.020833,
+      "mean_score": 95.8,
+      "verdicts": {
+        "PASS": 1,
+        "REVIEW": 1,
+        "FAIL": 0
+      },
+      "expected_matches": 2
+    },
+    "German": {
+      "cases": 2,
+      "wer": 0.071429,
+      "cer": 0.080645,
+      "mean_score": 80.3,
+      "verdicts": {
+        "PASS": 1,
+        "REVIEW": 0,
+        "FAIL": 1
+      },
+      "expected_matches": 2
+    },
+    "Hindi": {
+      "cases": 2,
+      "wer": 0.111111,
+      "cer": 0.142857,
+      "mean_score": 76.4,
+      "verdicts": {
+        "PASS": 1,
+        "REVIEW": 0,
+        "FAIL": 1
+      },
+      "expected_matches": 2
+    },
+    "Spanish": {
+      "cases": 2,
+      "wer": 0.076923,
+      "cer": 0.060606,
+      "mean_score": 85.2,
+      "verdicts": {
+        "PASS": 1,
+        "REVIEW": 0,
+        "FAIL": 1
+      },
+      "expected_matches": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "AL-01",
+      "title": "Appointment time",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "your",
+            "candidate": "your"
+          },
+          {
+            "type": "match",
+            "reference": "appointment",
+            "candidate": "appointment"
+          },
+          {
+            "type": "match",
+            "reference": "is",
+            "candidate": "is"
+          },
+          {
+            "type": "match",
+            "reference": "at",
+            "candidate": "at"
+          },
+          {
+            "type": "match",
+            "reference": "nine",
+            "candidate": "nine"
+          },
+          {
+            "type": "match",
+            "reference": "thirty",
+            "candidate": "thirty"
+          },
+          {
+            "type": "match",
+            "reference": "on",
+            "candidate": "on"
+          },
+          {
+            "type": "match",
+            "reference": "monday",
+            "candidate": "monday"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 37,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "nine thirty",
+          "present": true
+        },
+        {
+          "phrase": "Monday",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-02",
+      "title": "Shipping address change",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "REVIEW",
+      "verdict": "REVIEW",
+      "score": 92.2,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.125,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "please",
+            "candidate": "please"
+          },
+          {
+            "type": "match",
+            "reference": "send",
+            "candidate": "send"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "substitution",
+            "reference": "package",
+            "candidate": "packet"
+          },
+          {
+            "type": "match",
+            "reference": "to",
+            "candidate": "to"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "new",
+            "candidate": "new"
+          },
+          {
+            "type": "match",
+            "reference": "office",
+            "candidate": "office"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 3,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_length": 34,
+        "rate": 0.088235
+      },
+      "token_f1": 0.875,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "new office",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-03",
+      "title": "Inventory count",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 52.0,
+      "wer": {
+        "errors": 2,
+        "substitutions": 0,
+        "deletions": 2,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.25,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "there",
+            "candidate": "there"
+          },
+          {
+            "type": "match",
+            "reference": "are",
+            "candidate": "are"
+          },
+          {
+            "type": "deletion",
+            "reference": "twelve",
+            "candidate": null
+          },
+          {
+            "type": "match",
+            "reference": "boxes",
+            "candidate": "boxes"
+          },
+          {
+            "type": "match",
+            "reference": "and",
+            "candidate": "and"
+          },
+          {
+            "type": "deletion",
+            "reference": "five",
+            "candidate": null
+          },
+          {
+            "type": "match",
+            "reference": "spare",
+            "candidate": "spare"
+          },
+          {
+            "type": "match",
+            "reference": "labels",
+            "candidate": "labels"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 10,
+        "substitutions": 0,
+        "deletions": 10,
+        "insertions": 0,
+        "reference_length": 37,
+        "rate": 0.27027
+      },
+      "token_f1": 0.857143,
+      "coverage": 0.0,
+      "required": [
+        {
+          "phrase": "twelve",
+          "present": false
+        },
+        {
+          "phrase": "five",
+          "present": false
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-04",
+      "title": "Meeting reminder",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "meeting",
+            "candidate": "meeting"
+          },
+          {
+            "type": "match",
+            "reference": "begins",
+            "candidate": "begins"
+          },
+          {
+            "type": "match",
+            "reference": "at",
+            "candidate": "at"
+          },
+          {
+            "type": "match",
+            "reference": "two",
+            "candidate": "two"
+          },
+          {
+            "type": "match",
+            "reference": "in",
+            "candidate": "in"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "afternoon",
+            "candidate": "afternoon"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 35,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "two",
+          "present": true
+        },
+        {
+          "phrase": "afternoon",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-05",
+      "title": "Spelling correction",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "REVIEW",
+      "verdict": "REVIEW",
+      "score": 91.8,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.166667,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "report",
+            "candidate": "report"
+          },
+          {
+            "type": "match",
+            "reference": "includes",
+            "candidate": "includes"
+          },
+          {
+            "type": "match",
+            "reference": "a",
+            "candidate": "a"
+          },
+          {
+            "type": "substitution",
+            "reference": "preliminary",
+            "candidate": "preliminry"
+          },
+          {
+            "type": "match",
+            "reference": "analysis",
+            "candidate": "analysis"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 1,
+        "substitutions": 0,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_length": 37,
+        "rate": 0.027027
+      },
+      "token_f1": 0.833333,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "analysis",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-06",
+      "title": "Customer refund",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 36.5,
+      "wer": {
+        "errors": 4,
+        "substitutions": 1,
+        "deletions": 3,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.5,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "refund",
+            "candidate": "refund"
+          },
+          {
+            "type": "match",
+            "reference": "will",
+            "candidate": "will"
+          },
+          {
+            "type": "match",
+            "reference": "arrive",
+            "candidate": "arrive"
+          },
+          {
+            "type": "deletion",
+            "reference": "within",
+            "candidate": null
+          },
+          {
+            "type": "deletion",
+            "reference": "five",
+            "candidate": null
+          },
+          {
+            "type": "deletion",
+            "reference": "business",
+            "candidate": null
+          },
+          {
+            "type": "substitution",
+            "reference": "days",
+            "candidate": "immediately"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 18,
+        "substitutions": 7,
+        "deletions": 11,
+        "insertions": 0,
+        "reference_length": 41,
+        "rate": 0.439024
+      },
+      "token_f1": 0.615385,
+      "coverage": 0.0,
+      "required": [
+        {
+          "phrase": "five business days",
+          "present": false
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-07",
+      "title": "Repeated words",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "REVIEW",
+      "verdict": "REVIEW",
+      "score": 89.9,
+      "wer": {
+        "errors": 1,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_length": 7,
+        "rate": 0.142857,
+        "alignment": [
+          {
+            "type": "insertion",
+            "reference": null,
+            "candidate": "please"
+          },
+          {
+            "type": "match",
+            "reference": "please",
+            "candidate": "please"
+          },
+          {
+            "type": "match",
+            "reference": "check",
+            "candidate": "check"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "final",
+            "candidate": "final"
+          },
+          {
+            "type": "match",
+            "reference": "totals",
+            "candidate": "totals"
+          },
+          {
+            "type": "match",
+            "reference": "before",
+            "candidate": "before"
+          },
+          {
+            "type": "match",
+            "reference": "submitting",
+            "candidate": "submitting"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 6,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 6,
+        "reference_length": 41,
+        "rate": 0.146341
+      },
+      "token_f1": 0.933333,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "final totals",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-08",
+      "title": "Library return",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 7,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "return",
+            "candidate": "return"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "library",
+            "candidate": "library"
+          },
+          {
+            "type": "match",
+            "reference": "book",
+            "candidate": "book"
+          },
+          {
+            "type": "match",
+            "reference": "by",
+            "candidate": "by"
+          },
+          {
+            "type": "match",
+            "reference": "friday",
+            "candidate": "friday"
+          },
+          {
+            "type": "match",
+            "reference": "evening",
+            "candidate": "evening"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 35,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "Friday evening",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-09",
+      "title": "Bus route",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 66.6,
+      "wer": {
+        "errors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.25,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "take",
+            "candidate": "take"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "substitution",
+            "reference": "second",
+            "candidate": "first"
+          },
+          {
+            "type": "substitution",
+            "reference": "bus",
+            "candidate": "train"
+          },
+          {
+            "type": "match",
+            "reference": "to",
+            "candidate": "to"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "central",
+            "candidate": "central"
+          },
+          {
+            "type": "match",
+            "reference": "station",
+            "candidate": "station"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 10,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_length": 35,
+        "rate": 0.285714
+      },
+      "token_f1": 0.75,
+      "coverage": 0.5,
+      "required": [
+        {
+          "phrase": "second bus",
+          "present": false
+        },
+        {
+          "phrase": "central station",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-10",
+      "title": "Order confirmation",
+      "task": "Transcription",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 7,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "your",
+            "candidate": "your"
+          },
+          {
+            "type": "match",
+            "reference": "order",
+            "candidate": "order"
+          },
+          {
+            "type": "match",
+            "reference": "has",
+            "candidate": "has"
+          },
+          {
+            "type": "match",
+            "reference": "been",
+            "candidate": "been"
+          },
+          {
+            "type": "match",
+            "reference": "confirmed",
+            "candidate": "confirmed"
+          },
+          {
+            "type": "match",
+            "reference": "and",
+            "candidate": "and"
+          },
+          {
+            "type": "match",
+            "reference": "packed",
+            "candidate": "packed"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 34,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "confirmed",
+          "present": true
+        },
+        {
+          "phrase": "packed",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-11",
+      "title": "Door chime",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "chime",
+            "candidate": "chime"
+          },
+          {
+            "type": "match",
+            "reference": "please",
+            "candidate": "please"
+          },
+          {
+            "type": "match",
+            "reference": "wait",
+            "candidate": "wait"
+          },
+          {
+            "type": "match",
+            "reference": "outside",
+            "candidate": "outside"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "office",
+            "candidate": "office"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 31,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "chime",
+          "present": true
+        },
+        {
+          "phrase": "wait outside",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-12",
+      "title": "Background buzz",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 72.9,
+      "wer": {
+        "errors": 1,
+        "substitutions": 0,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_length": 7,
+        "rate": 0.142857,
+        "alignment": [
+          {
+            "type": "deletion",
+            "reference": "buzzing",
+            "candidate": null
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "machine",
+            "candidate": "machine"
+          },
+          {
+            "type": "match",
+            "reference": "is",
+            "candidate": "is"
+          },
+          {
+            "type": "match",
+            "reference": "ready",
+            "candidate": "ready"
+          },
+          {
+            "type": "match",
+            "reference": "to",
+            "candidate": "to"
+          },
+          {
+            "type": "match",
+            "reference": "start",
+            "candidate": "start"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 7,
+        "substitutions": 0,
+        "deletions": 7,
+        "insertions": 0,
+        "reference_length": 31,
+        "rate": 0.225806
+      },
+      "token_f1": 0.923077,
+      "coverage": 0.5,
+      "required": [
+        {
+          "phrase": "buzzing",
+          "present": false
+        },
+        {
+          "phrase": "machine is ready",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-13",
+      "title": "Two short tones",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "two",
+            "candidate": "two"
+          },
+          {
+            "type": "match",
+            "reference": "beeps",
+            "candidate": "beeps"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "timer",
+            "candidate": "timer"
+          },
+          {
+            "type": "match",
+            "reference": "has",
+            "candidate": "has"
+          },
+          {
+            "type": "match",
+            "reference": "finished",
+            "candidate": "finished"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 27,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "two beeps",
+          "present": true
+        },
+        {
+          "phrase": "timer has finished",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-14",
+      "title": "Quiet announcement",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 79.9,
+      "wer": {
+        "errors": 1,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_length": 5,
+        "rate": 0.2,
+        "alignment": [
+          {
+            "type": "insertion",
+            "reference": null,
+            "candidate": "applause"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "doors",
+            "candidate": "doors"
+          },
+          {
+            "type": "match",
+            "reference": "are",
+            "candidate": "are"
+          },
+          {
+            "type": "match",
+            "reference": "now",
+            "candidate": "now"
+          },
+          {
+            "type": "match",
+            "reference": "open",
+            "candidate": "open"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 8,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 8,
+        "reference_length": 18,
+        "rate": 0.444444
+      },
+      "token_f1": 0.909091,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "doors are now open",
+          "present": true
+        }
+      ],
+      "forbidden": [
+        {
+          "phrase": "applause",
+          "present": true
+        }
+      ],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-15",
+      "title": "Interruption cue",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "beep",
+            "candidate": "beep"
+          },
+          {
+            "type": "match",
+            "reference": "please",
+            "candidate": "please"
+          },
+          {
+            "type": "match",
+            "reference": "review",
+            "candidate": "review"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "document",
+            "candidate": "document"
+          },
+          {
+            "type": "match",
+            "reference": "today",
+            "candidate": "today"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 32,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "beep",
+          "present": true
+        },
+        {
+          "phrase": "document today",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-16",
+      "title": "Noise cue",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "background",
+            "candidate": "background"
+          },
+          {
+            "type": "match",
+            "reference": "noise",
+            "candidate": "noise"
+          },
+          {
+            "type": "match",
+            "reference": "your",
+            "candidate": "your"
+          },
+          {
+            "type": "match",
+            "reference": "seat",
+            "candidate": "seat"
+          },
+          {
+            "type": "match",
+            "reference": "is",
+            "candidate": "is"
+          },
+          {
+            "type": "match",
+            "reference": "near",
+            "candidate": "near"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "window",
+            "candidate": "window"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 38,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "background noise",
+          "present": true
+        },
+        {
+          "phrase": "window",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-17",
+      "title": "Speaker message",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 74.1,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.166667,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "speaker",
+            "candidate": "speaker"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "workshop",
+            "candidate": "workshop"
+          },
+          {
+            "type": "match",
+            "reference": "starts",
+            "candidate": "starts"
+          },
+          {
+            "type": "match",
+            "reference": "at",
+            "candidate": "at"
+          },
+          {
+            "type": "substitution",
+            "reference": "ten",
+            "candidate": "eleven"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 4,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 3,
+        "reference_length": 29,
+        "rate": 0.137931
+      },
+      "token_f1": 0.833333,
+      "coverage": 0.5,
+      "required": [
+        {
+          "phrase": "speaker",
+          "present": true
+        },
+        {
+          "phrase": "at ten",
+          "present": false
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-18",
+      "title": "Soft announcement",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "REVIEW",
+      "verdict": "REVIEW",
+      "score": 91.3,
+      "wer": {
+        "errors": 1,
+        "substitutions": 0,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.125,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "soft",
+            "candidate": "soft"
+          },
+          {
+            "type": "match",
+            "reference": "voice",
+            "candidate": "voice"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "lights",
+            "candidate": "lights"
+          },
+          {
+            "type": "deletion",
+            "reference": "will",
+            "candidate": null
+          },
+          {
+            "type": "match",
+            "reference": "turn",
+            "candidate": "turn"
+          },
+          {
+            "type": "match",
+            "reference": "off",
+            "candidate": "off"
+          },
+          {
+            "type": "match",
+            "reference": "soon",
+            "candidate": "soon"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 4,
+        "substitutions": 0,
+        "deletions": 4,
+        "insertions": 0,
+        "reference_length": 33,
+        "rate": 0.121212
+      },
+      "token_f1": 0.933333,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "soft voice",
+          "present": true
+        },
+        {
+          "phrase": "turn off soon",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-19",
+      "title": "No invented sound",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 87.5,
+      "wer": {
+        "errors": 1,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_length": 6,
+        "rate": 0.166667,
+        "alignment": [
+          {
+            "type": "insertion",
+            "reference": null,
+            "candidate": "music"
+          },
+          {
+            "type": "match",
+            "reference": "the",
+            "candidate": "the"
+          },
+          {
+            "type": "match",
+            "reference": "files",
+            "candidate": "files"
+          },
+          {
+            "type": "match",
+            "reference": "are",
+            "candidate": "are"
+          },
+          {
+            "type": "match",
+            "reference": "ready",
+            "candidate": "ready"
+          },
+          {
+            "type": "match",
+            "reference": "for",
+            "candidate": "for"
+          },
+          {
+            "type": "match",
+            "reference": "upload",
+            "candidate": "upload"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 5,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 5,
+        "reference_length": 25,
+        "rate": 0.2
+      },
+      "token_f1": 0.923077,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "files are ready",
+          "present": true
+        }
+      ],
+      "forbidden": [
+        {
+          "phrase": "music",
+          "present": true
+        }
+      ],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-20",
+      "title": "Audio alert",
+      "task": "Captioning",
+      "language": "English",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "two",
+            "candidate": "two"
+          },
+          {
+            "type": "match",
+            "reference": "beeps",
+            "candidate": "beeps"
+          },
+          {
+            "type": "match",
+            "reference": "please",
+            "candidate": "please"
+          },
+          {
+            "type": "match",
+            "reference": "check",
+            "candidate": "check"
+          },
+          {
+            "type": "match",
+            "reference": "your",
+            "candidate": "your"
+          },
+          {
+            "type": "match",
+            "reference": "messages",
+            "candidate": "messages"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 31,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "two beeps",
+          "present": true
+        },
+        {
+          "phrase": "check your messages",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-21",
+      "title": "Hindi appointment",
+      "task": "Translation",
+      "language": "Hindi",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 5,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "बैठक",
+            "candidate": "बैठक"
+          },
+          {
+            "type": "match",
+            "reference": "कल",
+            "candidate": "कल"
+          },
+          {
+            "type": "match",
+            "reference": "तीन",
+            "candidate": "तीन"
+          },
+          {
+            "type": "match",
+            "reference": "बजे",
+            "candidate": "बजे"
+          },
+          {
+            "type": "match",
+            "reference": "है",
+            "candidate": "है"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 14,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "कल",
+          "present": true
+        },
+        {
+          "phrase": "तीन बजे",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-22",
+      "title": "Hindi delivery",
+      "task": "Translation",
+      "language": "Hindi",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 52.8,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 4,
+        "rate": 0.25,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "डिलीवरी",
+            "candidate": "डिलीवरी"
+          },
+          {
+            "type": "substitution",
+            "reference": "शुक्रवार",
+            "candidate": "सोमवार"
+          },
+          {
+            "type": "match",
+            "reference": "को",
+            "candidate": "को"
+          },
+          {
+            "type": "match",
+            "reference": "आएगी",
+            "candidate": "आएगी"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "reference_length": 21,
+        "rate": 0.238095
+      },
+      "token_f1": 0.75,
+      "coverage": 0.0,
+      "required": [
+        {
+          "phrase": "शुक्रवार",
+          "present": false
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-23",
+      "title": "Spanish ticket",
+      "task": "Translation",
+      "language": "Spanish",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 9,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "por",
+            "candidate": "por"
+          },
+          {
+            "type": "match",
+            "reference": "favor",
+            "candidate": "favor"
+          },
+          {
+            "type": "match",
+            "reference": "guarda",
+            "candidate": "guarda"
+          },
+          {
+            "type": "match",
+            "reference": "tu",
+            "candidate": "tu"
+          },
+          {
+            "type": "match",
+            "reference": "boleto",
+            "candidate": "boleto"
+          },
+          {
+            "type": "match",
+            "reference": "en",
+            "candidate": "en"
+          },
+          {
+            "type": "match",
+            "reference": "un",
+            "candidate": "un"
+          },
+          {
+            "type": "match",
+            "reference": "lugar",
+            "candidate": "lugar"
+          },
+          {
+            "type": "match",
+            "reference": "seguro",
+            "candidate": "seguro"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 37,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "boleto",
+          "present": true
+        },
+        {
+          "phrase": "seguro",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-24",
+      "title": "Spanish quantity",
+      "task": "Translation",
+      "language": "Spanish",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 70.3,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 4,
+        "rate": 0.25,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "necesitamos",
+            "candidate": "necesitamos"
+          },
+          {
+            "type": "substitution",
+            "reference": "cuatro",
+            "candidate": "cinco"
+          },
+          {
+            "type": "match",
+            "reference": "sillas",
+            "candidate": "sillas"
+          },
+          {
+            "type": "match",
+            "reference": "nuevas",
+            "candidate": "nuevas"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_length": 29,
+        "rate": 0.137931
+      },
+      "token_f1": 0.75,
+      "coverage": 0.5,
+      "required": [
+        {
+          "phrase": "cuatro",
+          "present": false
+        },
+        {
+          "phrase": "sillas",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-25",
+      "title": "French schedule",
+      "task": "Translation",
+      "language": "French",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "le",
+            "candidate": "le"
+          },
+          {
+            "type": "match",
+            "reference": "train",
+            "candidate": "train"
+          },
+          {
+            "type": "match",
+            "reference": "part",
+            "candidate": "part"
+          },
+          {
+            "type": "match",
+            "reference": "à",
+            "candidate": "à"
+          },
+          {
+            "type": "match",
+            "reference": "huit",
+            "candidate": "huit"
+          },
+          {
+            "type": "match",
+            "reference": "heures",
+            "candidate": "heures"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 22,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "train",
+          "present": true
+        },
+        {
+          "phrase": "huit",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-26",
+      "title": "French spelling",
+      "task": "Translation",
+      "language": "French",
+      "expected": "REVIEW",
+      "verdict": "REVIEW",
+      "score": 91.5,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.166667,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "le",
+            "candidate": "le"
+          },
+          {
+            "type": "match",
+            "reference": "bureau",
+            "candidate": "bureau"
+          },
+          {
+            "type": "match",
+            "reference": "est",
+            "candidate": "est"
+          },
+          {
+            "type": "substitution",
+            "reference": "fermé",
+            "candidate": "ferme"
+          },
+          {
+            "type": "match",
+            "reference": "aujourd",
+            "candidate": "aujourd"
+          },
+          {
+            "type": "match",
+            "reference": "hui",
+            "candidate": "hui"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 26,
+        "rate": 0.038462
+      },
+      "token_f1": 0.833333,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "bureau",
+          "present": true
+        },
+        {
+          "phrase": "aujourd'hui",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-27",
+      "title": "German instruction",
+      "task": "Translation",
+      "language": "German",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 6,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "bitte",
+            "candidate": "bitte"
+          },
+          {
+            "type": "match",
+            "reference": "öffnen",
+            "candidate": "öffnen"
+          },
+          {
+            "type": "match",
+            "reference": "sie",
+            "candidate": "sie"
+          },
+          {
+            "type": "match",
+            "reference": "den",
+            "candidate": "den"
+          },
+          {
+            "type": "match",
+            "reference": "blauen",
+            "candidate": "blauen"
+          },
+          {
+            "type": "match",
+            "reference": "ordner",
+            "candidate": "ordner"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 29,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "blauen Ordner",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-28",
+      "title": "German direction",
+      "task": "Translation",
+      "language": "German",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 60.6,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 8,
+        "rate": 0.125,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "biegen",
+            "candidate": "biegen"
+          },
+          {
+            "type": "match",
+            "reference": "sie",
+            "candidate": "sie"
+          },
+          {
+            "type": "match",
+            "reference": "an",
+            "candidate": "an"
+          },
+          {
+            "type": "match",
+            "reference": "der",
+            "candidate": "der"
+          },
+          {
+            "type": "match",
+            "reference": "nächsten",
+            "candidate": "nächsten"
+          },
+          {
+            "type": "match",
+            "reference": "ecke",
+            "candidate": "ecke"
+          },
+          {
+            "type": "substitution",
+            "reference": "links",
+            "candidate": "rechts"
+          },
+          {
+            "type": "match",
+            "reference": "ab",
+            "candidate": "ab"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 5,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_length": 33,
+        "rate": 0.151515
+      },
+      "token_f1": 0.875,
+      "coverage": 0.0,
+      "required": [
+        {
+          "phrase": "links",
+          "present": false
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-29",
+      "title": "Arabic confirmation",
+      "task": "Translation",
+      "language": "Arabic",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "score": 100.0,
+      "wer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 3,
+        "rate": 0.0,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "تم",
+            "candidate": "تم"
+          },
+          {
+            "type": "match",
+            "reference": "استلام",
+            "candidate": "استلام"
+          },
+          {
+            "type": "match",
+            "reference": "الدفعة",
+            "candidate": "الدفعة"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 14,
+        "rate": 0.0
+      },
+      "token_f1": 1.0,
+      "coverage": 1.0,
+      "required": [
+        {
+          "phrase": "استلام",
+          "present": true
+        },
+        {
+          "phrase": "الدفعة",
+          "present": true
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": false,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    },
+    {
+      "id": "AL-30",
+      "title": "Arabic time",
+      "task": "Translation",
+      "language": "Arabic",
+      "expected": "FAIL",
+      "verdict": "FAIL",
+      "score": 56.6,
+      "wer": {
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 4,
+        "rate": 0.25,
+        "alignment": [
+          {
+            "type": "match",
+            "reference": "يغلق",
+            "candidate": "يغلق"
+          },
+          {
+            "type": "match",
+            "reference": "المتجر",
+            "candidate": "المتجر"
+          },
+          {
+            "type": "match",
+            "reference": "الساعة",
+            "candidate": "الساعة"
+          },
+          {
+            "type": "substitution",
+            "reference": "السادسة",
+            "candidate": "السابعة"
+          }
+        ]
+      },
+      "cer": {
+        "errors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_length": 23,
+        "rate": 0.086957
+      },
+      "token_f1": 0.75,
+      "coverage": 0.0,
+      "required": [
+        {
+          "phrase": "السادسة",
+          "present": false
+        }
+      ],
+      "forbidden": [],
+      "gate_triggered": true,
+      "method": "NFC/case-fold, letters/marks/numbers; word edits and non-space Unicode code-point edits; reference-based, not semantic."
+    }
+  ]
+}
