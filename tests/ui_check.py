@@ -25,6 +25,9 @@ def main():
                 def show(route,heading):
                     page.goto(base+"/#"+route);expect(page.get_by_role("heading",name=heading,exact=True)).to_be_visible(timeout=15000)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),route+" overflows"
+                    page.evaluate("window.scrollTo(0,0)")
+                    expect(page.get_by_role("heading",name=heading,exact=True)).to_be_in_viewport()
+                    assert page.evaluate("Array.from(document.querySelectorAll('.table-wrap')).filter(e=>e.getBoundingClientRect().width>0).every(e=>e.scrollWidth<=e.clientWidth+1)"),route+" table clips"
                     page.screenshot(path=str(out/f"{label}-{route}.png"),full_page=True)
                 show("overview","Audio evaluation overview")
                 expect(page.locator("#metrics")).to_contain_text("30")

@@ -5,12 +5,13 @@ const pct=x=>x===null||x===undefined?"—":(x*100).toFixed(1)+"%";
 const display=(x,unit="")=>Number.isFinite(x)?x.toFixed(1)+unit:"—";
 const tags=x=>'<span class="verdict '+esc(x.toLowerCase())+'">'+esc(x)+'</span>';
 let cases=[],bench=null,byId=new Map(),results=new Map(),selected=null,currentResult=null,custom=false,filtered=[];
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 const routeNames={overview:"Overview",lab:"Evaluation lab",quality:"Audio quality",cases:"Case library",method:"Methodology"};
 async function api(path,body){const res=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});if(!res.ok){let message="Request failed ("+res.status+")";try{const x=await res.json();if(typeof x.detail==="string")message=x.detail;}catch{}throw Error(message);}return res.json();}
 function download(name,text,type="application/json"){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function metric(label,val,sub){return '<div class="metric"><span class="metric-label">'+esc(label)+'</span><strong>'+esc(val)+'</strong><small>'+esc(sub)+'</small></div>';}
 function drawWave(el,values){el.replaceChildren();for(const v of values||[]){const i=document.createElement("i");i.style.height=Math.max(3,Math.min(100,v*100))+"%";el.append(i);}}
-function navigate(){let name=location.hash.slice(1);if(!routeNames[name])name="overview";for(const k of Object.keys(routeNames))$(k).hidden=k!==name;document.querySelectorAll("[data-route]").forEach(a=>{a.classList.toggle("active",a.dataset.route===name);if(a.dataset.route===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});$("crumb").textContent=routeNames[name];document.querySelector(".sidebar").classList.remove("open");$("menu").setAttribute("aria-expanded","false");if(name!=="lab")$("player").pause();if(name!=="quality")$("quality-player").pause();scrollTo(0,0);}
+function navigate(){let name=location.hash.slice(1);if(!routeNames[name])name="overview";for(const k of Object.keys(routeNames))$(k).hidden=k!==name;document.querySelectorAll("[data-route]").forEach(a=>{a.classList.toggle("active",a.dataset.route===name);if(a.dataset.route===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});$("crumb").textContent=routeNames[name];document.querySelector(".sidebar").classList.remove("open");$("menu").setAttribute("aria-expanded","false");if(name!=="lab")$("player").pause();if(name!=="quality")$("quality-player").pause();scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));}
 function bar(p,cls=""){return '<div class="bar-row"><div class="bar-track"><div class="bar '+cls+'" style="width:'+Math.min(100,p*100)+'%"></div></div><small>'+pct(p)+'</small></div>';}
 function renderOverview(){
  const b=bench.summary;
